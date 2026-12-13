@@ -155,6 +155,11 @@ func (c *Client) doUpdate(ctx context.Context, q query) (string, error) {
 
 	resp, err := c.HTTPClient.Do(req)
 	if err != nil {
+		uErr, ok := errors.AsType[*url.Error](err)
+		if ok {
+			return "", fmt.Errorf("do API call: %w", uErr.Err)
+		}
+
 		return "", fmt.Errorf("do API call: %w", err)
 	}
 
