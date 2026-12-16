@@ -124,7 +124,7 @@ func (c *Client) EditTXTRecord(ctx context.Context, domain, value string) (strin
 	return c.doUpdate(ctx, q)
 }
 
-// DeleteTXTRecord delete a TXT record for a domain.
+// DeleteTXTRecord deletes a TXT record for a domain.
 //   - `domain` is the custom part of the real domain. (ex: `YOUR_DOMAIN` in `YOUR_DOMAIN.freemyip.com`)
 //   - `value` is the TXT record content.
 func (c *Client) DeleteTXTRecord(ctx context.Context, domain string) (string, error) {
